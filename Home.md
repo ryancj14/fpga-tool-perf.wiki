@@ -1,9 +1,20 @@
-Welcome to the fpga-tool-perf wiki!
-***
-For current download/install instructions, click here.
+# Welcome to the FPGA Tool Performance (fpga-tool-perf) wiki!
 
-For new project insertion instructions, click here.
+fpga-tool-perf is...
 
-For details on running fpgaperf.py, click here.
+### [fpga-tool-perf Install Process](https://github.com/SymbiFlow/fpga-tool-perf/wiki/Install) 
+- Install instructions for fpga-tool-perf 
+- *(Last Updated July 2020)*
 
-For details on running exhaust.py, click here.
+### [New Project Insertion Instructions](https://github.com/SymbiFlow/fpga-tool-perf/wiki/NewProjectInsertion)
+- Simple instructions for inserting a new verilog project to be tested 
+- *(Last Updated July 2020)*
+
+### [fpgaperf.py](https://github.com/SymbiFlow/fpga-tool-perf/wiki/fpgaperf)
+- Details regarding the functionality of fpgaperf.py and its arguments 
+- *(Last Updated July 2020)*
+
+### [exhaust.py](https://github.com/SymbiFlow/fpga-tool-perf/wiki/fpgaperf)
+- Details regarding the functionality of exhaust.py and its arguments
+- *(Last Updated July 2020)*
+
