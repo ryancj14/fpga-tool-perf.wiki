@@ -1,6 +1,6 @@
 # Welcome to the FPGA Tool Performance (fpga-tool-perf) wiki!
 
-fpga-tool-perf is...
+fpga-tool-perf is a project... (Project Description)
 
 ### [fpga-tool-perf Install Process](https://github.com/SymbiFlow/fpga-tool-perf/wiki/Install) 
 - Install instructions for fpga-tool-perf 
