@@ -1,15 +1,15 @@
 # `fpgaperf.py`
 
-`fpgaperf.py` takes a project, a board, and a toolchain, and 
+`fpgaperf.py` takes a project, a board, and a toolchain as arguments, and uses the specified toolchain the generate a bitstream for the specified project. At the end of the bitstream generation, it prints the stats of the run, including runtimes, clock information, and resource utilization. 
 
-Running `fpgaperf.py` is pretty simple, but there are lots of arguments you can give it to change things about how it completes the process.
+Below is an example run of the `oneblink` project, using the `vpr` toolchain and the `basys3` board:
+```
 
-Only three of the fifteen arguments are required for the normal run. If you run `python3 fpgaperf.py` with no arguments, you will get this message:
 ```
-fpgaperf.py: error: --board argument required
-fpgaperf.py: error: --toolchain argument required
-fpgaperf.py: error: --project argument required
-```
+So, running `fpgaperf.py` is pretty simple, but there are a few arguments you can give it to change things about the run.
+***
+
+### Basic Arguments
 
 `--board` - Which board will be used
 
@@ -17,26 +17,18 @@ fpgaperf.py: error: --project argument required
 
 `--project` - Which project will be built
 
-***
-#### Other Arguments
-These are arguments you can use to do something other than the normal run, and each is pretty straightforward:
- 
-`--check-env` - Iterates through each toolchain and checks if it's in fpga-tool-perf and able to be run. To check just one, specify the toolchain with the `--toolchain` argument.
-
-`--list-toolchains` - lists all toolchains
-
-`--list-projects` - lists all projects in the projects directory.
-
-`--list-seedable` - lists the toolchains that are compatible with `--seed`.
-
+**Ex**:
+```
+python3 fpgaperf.py --project oneblink --board basys3 --toolchain vpr
+```
 ***
 
-#### Extra Arguments
+### Extra Arguments
 These arguments enhance/modify the normal run.
 
-`--verbose` - turns on a logger that prints messages during the run, helping the user to know what steps are happening (and during which step an error may be occuring)
+`--verbose` - Turns on a logger that prints messages during the run to help with debugging.
 
-`--overwrite` - does not actually do anything at this point, but if the functionality was added, it would likely overwrite any build of same project/toolchain/board/name as this one.
+`--overwrite` - 
 
 `--params_file` - 
 
@@ -44,16 +36,36 @@ These arguments enhance/modify the normal run.
 
 `--strategy` - 
 
-`--carry` - 
+`--carry` - Specifies
 
 `--no-carry` - 
 
-`--seed` - Specifies a seed for the random factors of the run for vpr. If you want a better picture of a project's runtime and stats, try running the same project multiple times with different seeds and take the averages. However, `--seed` does not work with all toolchains.
-
+`--seed` - Specifies a seed for the random factors of the run for vpr. If you want a better picture of a project's runtime and stats, you could try running the same project multiple times with different seeds and take the averages. However, `--seed` does not work with every toolchain. (see `--list-seedable`)
 ***
-#### Directory Arguments
 
-`--out-prefix` - This argument changes the folder to which you save the build details. The default is the build directory. But if you put `--out-prefix bad`, then it will save the project files to the `~/fpga-tool-perf/bad` directory. This looks like a great way to split up project runs into organized categories.
+### Other Arguments
+These are arguments you can use to do something other than the normal run, and each is pretty straightforward:
+ 
+`--check-env` - Iterates through each toolchain and checks the environment to see if the toolchain is correctly installed and ready to run. To check just one, specify the toolchain with the `--toolchain` argument.
+
+`--list-toolchains` - Lists all toolchains.
+
+`--list-projects` - Lists all projects in the projects directory.
+
+`--list-seedable` - Lists the toolchains that are compatible with `--seed`.
+
+**Ex**:
+```
+python3 fpgaperf.py --check-env --toolchain vivado-yosys
+python3 fpgaperf.py --list-toolchains
+python3 fpgaperf.py --list-projects
+python3 fpgaperf.py --list-seedable
+```
+***
+
+### Directory Arguments
+
+`--out-prefix` - This argument changes the folder to which you save the build details. The default is the `build` directory. But if you put `--out-prefix other`, then it will save the project files to the `other` directory. This looks like a great way to split up project runs into organized categories.
 
 `--out-dir` - Instead of changing just the folder to place the directory in, this argument becomes the entire path from the fpga-tool-perf directory. However, if you want your directory inside another directory and the outside directory has not been created, you must use both --out-prefix and --out-dir.
 
@@ -66,10 +78,9 @@ The above command will build your project to `/fpga-tool-perf/practice_build/fir
 This can be helpful for personal organization of builds.
 
 The projects are usually built within the `build` directory and the name of the folder within `build` is generated by all the settings of the run and ends up being very long. However, these settings are easily accessed, so it might be better to name the folders with shorter titles using the `--out-dir`, for easier navigating.
-
 ***
 
-#### Build Arguments
+### Build Arguments
 
 The two commands below allow you to keep multiple copies of the same build and compare them to one another. This is especially helpful if you were to update one of the symbiflow tools and could then compare your old build to a new build under a different name.
 
@@ -81,7 +92,10 @@ The two commands below allow you to keep multiple copies of the same build and c
 ```
 python3 fpgaperf.py --toolchain vivado --project oneblink --board basys3 --build_type justforfun --build 2
 ```
-saves the file to the name:
+saves the directory under the name:
 ```
 oneblink_vivado_xc7_a35tcpg236-1_basys3_justforfun_2_xdc_carry-n
 ```
+***
+
+To add a new project to the project directory, follow the instructions on the [NewProjectInsertion wiki page](https://github.com/ryancj14/fpga-tool-perf/wiki/NewProjectInstruction).

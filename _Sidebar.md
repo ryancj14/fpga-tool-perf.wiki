@@ -1,9 +1,9 @@
 # Wiki Pages
 
- * [fpga-tool-perf Install](https://github.com/SymbiFlow/fpga-tool-perf/wiki/Install)
- * [New Project Insertion](https://github.com/SymbiFlow/fpga-tool-perf/wiki/NewProjectInsertion)
- * [fpgaperf.py](https://github.com/SymbiFlow/fpga-tool-perf/wiki/fpgaperf)
- * [exhaust.py](https://github.com/SymbiFlow/fpga-tool-perf/wiki/exhaust)
+ * [fpga-tool-perf Install](https://github.com/ryancj14/fpga-tool-perf/wiki/Install)
+ * [New Project Insertion](https://github.com/ryancj14/fpga-tool-perf/wiki/NewProjectInsertion)
+ * [fpgaperf.py](https://github.com/ryancj14/fpga-tool-perf/wiki/fpgaperf)
+ * [exhaust.py](https://github.com/ryancj14/fpga-tool-perf/wiki/exhaust)
 
 ---
 
@@ -16,5 +16,5 @@
 
 # SymbiFlow
 
- * [Website](https://symbiflow.github.io)
  * [GitHub](https://github.com/SymbiFlow)
+ * [Website](https://symbiflow.github.io)
