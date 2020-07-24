@@ -2,9 +2,76 @@
 
 `fpgaperf.py` takes a project, a board, and a toolchain as arguments, and uses the specified toolchain the generate a bitstream for the specified project. At the end of the bitstream generation, it prints the stats of the run, including runtimes, clock information, and resource utilization. 
 
-Below is an example run of the `oneblink` project, using the `vpr` toolchain and the `basys3` board:
+Below is an example output of the `blinky` project, using the `vivado` toolchain and the `arty` board:
 ```
+$ python3 fpgaperf.py --toolchain vivado --project blinky --board arty
+Writing to build/blinky_vivado_xc7_a35tcsg324-1_arty_xdc_carry-n
 
+===============================
+Setting
+===============================
+
++-----------+-------------------------------------------------+
+| Settings  | Value                                           |
++-----------+-------------------------------------------------+
+| Design    | blinky_vivado_xc7_a35tcsg324-1_arty_xdc_carry-n |
+| Family    | xc7                                             |
+| Device    | a35t                                            |
+| Package   | csg324-1                                        |
+| Project   | blinky                                          |
+| Toolchain | vivado                                          |
+| Strategy  | None                                            |
+| Carry     | False                                           |
+| Seed      | default                                         |
++-----------+-------------------------------------------------+
+
+===============================
+Clocks
+===============================
+
++--------------+-------------+----------------+------+-----------------+----------------+
+| Clock domain | Actual freq | Requested freq | Met? | Setup violation | Hold violation |
++--------------+-------------+----------------+------+-----------------+----------------+
+| clk_i        | 481.696 MHz | 100.000 MHz    | True | 0.000 ns        | 0.000 ns       |
++--------------+-------------+----------------+------+-----------------+----------------+
+
+===============================
+Toolchain Run-Times
+===============================
+
++--------------+--------------------+
+| Stage        | Run Time (seconds) |
++--------------+--------------------+
+| prepare      | 1.373              |
+| synthesis    | 41.000             |
+| optimization | 22.000             |
+| packing      | N/A                |
+| placement    | N/A                |
+| routing      | 31.000             |
+| fasm         | N/A                |
+| checkpoint   | N/A                |
+| bitstream    | 24.000             |
+| reports      | N/A                |
+| total        | 327.179            |
+| nop          | 0.030              |
+| fasm2bels    | N/A                |
++--------------+--------------------+
+
+===============================
+FPGA resource utilization
+===============================
+
++----------+------+
+| Resource | Used |
++----------+------+
+| BRAM     | 0    |
+| CARRY    | 6    |
+| DFF      | 32   |
+| GLB      | N/A  |
+| IOB      | 13   |
+| LUT      | 20   |
+| PLL      | 0    |
++----------+------+
 ```
 So, running `fpgaperf.py` is pretty simple, but there are a few arguments you can give it to change things about the run.
 ***

@@ -1,13 +1,13 @@
 # Welcome to the FPGA Tool Performance (fpga-tool-perf) wiki!
 
-fpga-tool-perf is a project that generates bitstreams using various commercial and open-source toolchains, recording and saving the stats of the runs, including runtimes, clock information, and resource utilization. 
+fpga-tool-perf is a project that generates bitstreams using various commercial and open-source toolchains, printing and saving the stats of the runs, including runtimes, clock information, and resource utilization. 
 
 ### [fpga-tool-perf Install Process](https://github.com/ryancj14/fpga-tool-perf/wiki/Install) 
 - **Install instructions for fpga-tool-perf**
 - *(Last Updated July 2020)*
 
 ### [New Project Insertion Instructions](https://github.com/ryancj14/fpga-tool-perf/wiki/NewProjectInsertion)
-- **Simple instructions for inserting a new verilog project to be tested**
+- **Simple instructions for inserting a new verilog project to be used**
 - *(Last Updated July 2020)*
 
 ### [fpgaperf.py](https://github.com/ryancj14/fpga-tool-perf/wiki/fpgaperf)

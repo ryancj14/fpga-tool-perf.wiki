@@ -4,9 +4,29 @@
 
 It makes the list of run by iterating through the `src` directory, and it prints the success or failure of each by iterating through the `build` directory.
 
-Below is an example run of `exhuast.py`, specifying the `vpr` toolchain.
+Below is an example run of `exhuast.py`, specifying the `vivado-yosys` toolchain.
 ```
-
+python3 exhaust.py --toolchain vivado-yosys --out-prefix build/_vivado-yosys
+100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 13/13 [28:07<00:00, 129.79s/test]
++-------------------------+--------------+---------+--------------+--------+------------+----------+-------------+--------+
+| Project                 | Toolchain    | Family  | Part         | Board  | Build Type | Build N. | Options     |        |
++-------------------------+--------------+---------+--------------+--------+------------+----------+-------------+--------+
+| blinky                  | yosys-vivado | xc7     | a35tcsg324-1 | arty   | generic    | 000      | xdc_carry-n | passed |
+| ibex                    | yosys-vivado | xc7     | a35tcsg324-1 | arty   | generic    | 000      | xdc_carry-n | passed |
+| litex-linux             | yosys-vivado | xc7     | a35tcsg324-1 | arty   | generic    | 000      | xdc_carry-n | passed |
+| murax                   | yosys-vivado | xc7     | a35tcpg236-1 | basys3 | generic    | 000      | xdc_carry-n | passed |
+| oneblink                | yosys-vivado | xc7     | a35tcpg236-1 | basys3 | generic    | 000      | xdc_carry-n | passed |
+| oneblink                | yosys-vivado | xc7     | a35tcsg324-1 | arty   | generic    | 000      | xdc_carry-n | passed |
+| oneblink                | yosys-vivado | xc7     | z010clg400-1 | zybo   | generic    | 000      | xdc_carry-n | passed |
+| picorv32-wrap           | yosys-vivado | xc7     | a35tcsg324-1 | arty   | generic    | 000      | xdc_carry-n | passed |
+| picorv32-wrap           | yosys-vivado | xc7     | z010clg400-1 | zybo   | generic    | 000      | xdc_carry-n | passed |
+| picosoc-simpleuart-wrap | yosys-vivado | xc7     | a35tcpg236-1 | basys3 | generic    | 000      | xdc_carry-n | passed |
+| picosoc-spimemio-wrap   | yosys-vivado | xc7     | a35tcpg236-1 | basys3 | generic    | 000      | xdc_carry-n | passed |
+| picosoc-wrap            | yosys-vivado | xc7     | a35tcpg236-1 | basys3 | generic    | 000      | xdc_carry-n | passed |
+| vexriscv-verilog        | yosys-vivado | xc7     | a35tcpg236-1 | basys3 | generic    | 000      | xdc_carry-n | passed |
++-------------------------+--------------+---------+--------------+--------+------------+----------+-------------+--------+
+| Passed:                 | 13           | Failed: | 0            |        |            |          |             | 100%   |
++-------------------------+--------------+---------+--------------+--------+------------+----------+-------------+--------+
 ```
 So, running `exhaust.py` is pretty straightforward, but there are a few arguments that are explained below.
 ***
