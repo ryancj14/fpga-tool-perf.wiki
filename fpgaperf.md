@@ -95,17 +95,17 @@ These arguments enhance/modify the normal run.
 
 `--verbose` - Turns on a logger that prints messages during the run to help with debugging.
 
-`--overwrite` - 
+`--overwrite` -
 
-`--params_file` - 
+`--params_file` -
 
-`--params_string` - 
+`--params_string` -
 
-`--strategy` - 
+`--strategy` -
 
-`--carry` - Specifies
+`--carry` - 
 
-`--no-carry` - 
+`--no-carry` -
 
 `--seed` - Specifies a seed for the random factors of the run for vpr. If you want a better picture of a project's runtime and stats, you could try running the same project multiple times with different seeds and take the averages. However, `--seed` does not work with every toolchain. (see `--list-seedable`)
 ***
